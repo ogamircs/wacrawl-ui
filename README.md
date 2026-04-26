@@ -20,3 +20,7 @@ swift build -c release
 - macOS 14+
 - Swift 5.10 (CommandLineTools is enough — no Xcode.app needed)
 - `wacrawl` on PATH (or set the binary path in the app's Settings tab)
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
