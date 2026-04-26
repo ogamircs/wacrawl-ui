@@ -28,14 +28,20 @@ final class AppState {
 
     init() {
         let resolvedBinary = AppState.resolveBinaryPath(stored: UserDefaults.standard.string(forKey: Self.kBinary))
-        self.binaryPath = resolvedBinary
-        self.dbPath = UserDefaults.standard.string(forKey: Self.kDb) ?? ""
-        self.sourcePath = UserDefaults.standard.string(forKey: Self.kSource) ?? ""
+        let storedDb = UserDefaults.standard.string(forKey: Self.kDb) ?? ""
+        let storedSource = UserDefaults.standard.string(forKey: Self.kSource) ?? ""
 
+        self.binaryPath = resolvedBinary
+        self.dbPath = storedDb
+        self.sourcePath = storedSource
+
+        // didSet observers don't fire during init, so seed the client with the
+        // persisted overrides directly — otherwise commands run against the
+        // default db/source until the user re-edits settings.
         self.client = WacrawlClient(config: .init(
             binaryPath: resolvedBinary,
-            dbPath: nil,
-            sourcePath: nil
+            dbPath: storedDb.isEmpty ? nil : storedDb,
+            sourcePath: storedSource.isEmpty ? nil : storedSource
         ))
     }
 
